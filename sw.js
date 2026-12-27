@@ -1,17 +1,20 @@
 'use strict'
-const build={"version":"e5fbb62b942d2b1e","cover":"sky-d2c4660eaed7.webp","tall":"sea-66876776b75b.webp","shell":"e5fbb62b942d2b1e9f04f64faf33bd0d5b48be6f1ab8ff6a00ea06cf11d9ba3e"}
+const build={"version":"ff820bd59b224915","cover":"sky-d2c4660eaed7.webp","tall":"sea-66876776b75b.webp","shell":"ff820bd59b224915d54ecff9f53d5630abb02d990294a3c0f111630b58f7f2ae"}
 const base=self.registration.scope,book='tidebound-sky-'+build.version
 const resources=['',build.cover,build.tall,'crest.png','crest-192.png','crest-512.png','arena.webmanifest'].map(name=>new URL(name,base).href)
 const fingerprint=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('')
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(book)
- await Promise.all(resources.map(async url=>{
-  const res=await fetch(url,{cache:'no-cache',credentials:'omit',redirect:'error'})
-  if(!res.ok)throw Error('Missing shell')
-  if(url===base&&await fingerprint(await res.clone().arrayBuffer())!==build.shell)throw Error('Edition mismatch')
-  await cache.put(url,res)
- }))
- await self.skipWaiting()
+ for(const mode of ['force-cache','reload']){
+  try{
+   const res=await fetch(base,{cache:mode,credentials:'omit',redirect:'error'})
+   if(res.ok&&await fingerprint(await res.clone().arrayBuffer())===build.shell){
+    await cache.put(base,res)
+    return self.skipWaiting()
+   }
+  }catch{}
+ }
+ throw Error('Edition unavailable')
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  await self.clients.claim()
@@ -28,8 +31,20 @@ self.addEventListener('fetch',e=>{
  e.respondWith((async()=>{
   const cache=await caches.open(book)
   const hit=await cache.match(url.href)
+  if(url.href!==base){
+   if(hit)return hit
+   try{
+    const res=await fetch(req)
+    if(res.ok){try{await cache.put(url.href,res.clone())}catch{}}
+    return res
+   }catch{
+    if(url.pathname.endsWith('.webmanifest'))return new Response('{}',{headers:{'content-type':'application/manifest+json'}})
+    const tiny=Uint8Array.from(atob('R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='),c=>c.charCodeAt(0))
+    return new Response(tiny,{headers:{'content-type':'image/gif'}})
+   }
+  }
   if(!hit)return fetch(req)
-  if(url.href!==base)return hit
+  if(self.navigator.onLine===false)return hit
   const task=fetch(base,{cache:'no-cache',credentials:'omit',redirect:'error'}).then(async r=>{
    if(!r.ok||!r.headers.get('content-type')?.includes('text/html'))return hit
    const str=await r.clone().text()
