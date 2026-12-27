@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qUKFIQlt4ApF+r+R1kgSDUjC75lPDV7Zcogv6CL2zvY=' 'sha256-PIlLPWRqeCcWZmTDPrFGyIwD37rFzAdjTS5DR5Mm3zM='; worker-src 'self'; base-uri 'none'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; font-src 'self'; connect-src 'self' blob:; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#071d34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="潮境">
+<meta name="mobile-web-app-capable" content="yes">
+<title>潮境 · 雾海争锋</title>
+<link rel="icon" href="crest.png">
+<link rel="apple-touch-icon" href="crest.png">
+<link rel="manifest" href="arena.webmanifest">
+<link rel="preload" as="image" media="(min-aspect-ratio:13/10)" href="sky-d2c4660eaed7.webp">
+<link rel="preload" as="image" media="(max-aspect-ratio:13/10)" href="sea-66876776b75b.webp">
+<style id="gateStyle">*{box-sizing:border-box}
+html,body{margin:0;color:#f8e6b8;background:#05182d;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{overscroll-behavior:none}
+#gate{position:relative;display:flex;justify-content:flex-end;align-items:center;isolation:isolate;min-height:100vh;min-height:100svh;padding:calc(10px + env(safe-area-inset-top)) max(5%,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) 0;overflow:hidden}
+.vista,.fog,.lights,.vista:after{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.vista{background:center 45%/cover no-repeat url('sky-d2c4660eaed7.webp'),center 45%/cover no-repeat url('data:image/webp;base64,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');isolation:isolate}
+.vista:after{content:"";background:linear-gradient(90deg,transparent 44%,#051a3059 61%,#03142cb0 95%),linear-gradient(0deg,#05112466,transparent 21%)}
+.fog{left:12%;right:28%;top:72%;background:radial-gradient(ellipse at center,#c7ffff30,transparent 65%);animation:tide 14s infinite alternate ease-in-out}
+.lights i{position:absolute;display:block;background:#fff0b8;width:3px;height:3px;box-shadow:0 0 5px 1px #ffd780a8;border-radius:50%;animation:star linear infinite}
+.entry{width:clamp(270px,33vw,448px);text-align:center;margin-right:1.8vw;animation:rise .52s ease-out both}
+header{margin-bottom:clamp(18px,5vh,56px);display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:9px;color:#ffe7b7;text-shadow:0 4px 14px #001229bc}
+.sigil{width:clamp(61px,8vw,112px);filter:drop-shadow(0 3px 6px #051c39);color:#f7d499}
+h1,.season,#enter{font-family:"STKaiti","Kaiti SC","KaiTi","STSong","Songti SC","Noto Serif CJK SC",serif}
+h1{font-size:clamp(53px,7.5vw,108px);margin:0;letter-spacing:.12em;line-height:1.15;transform:skew(-7deg);font-weight:800}
+.season{margin-top:10px;font-size:clamp(15px,1.9vw,26px);letter-spacing:.45em;padding-left:.45em;grid-column:span 2;position:relative;display:flex;align-items:center;font-weight:600;gap:13px}
+.season:before,.season:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#fabf66);flex:1}
+.season:after{transform:scaleX(-1)}
+input,button{font:inherit;color:inherit;appearance:none;-webkit-appearance:none;outline:none;border:0;padding:0;background:none}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:2px solid #c7fcff;outline-offset:3px}
+.slot{border:1px solid #7f9eaabf;color:#bed5dc;display:flex;height:clamp(46px,7.3vh,64px);align-items:center;padding-left:15px;background:linear-gradient(90deg,#041629d8,#061a32bb);border-radius:6px;box-shadow:inset 0 1px 11px #0003}
+.slot:focus-within{border-color:#ffe6aa;box-shadow:0 0 20px #fff0ba24}
+.slot svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex-shrink:0}
+#eye{display:grid;place-items:center;width:48px;height:100%;flex-shrink:0}
+#key{min-width:0;flex:1;height:100%;padding-left:12px;font-size:clamp(16px,1.42vw,20px);color:#fff4de;letter-spacing:.06em;caret-color:#f4ce8a}
+#key::placeholder{color:#c5d6e4b3}
+#key[type=text]{letter-spacing:0;font:600 16px Consolas,monospace}
+#eye[aria-pressed=true] #slash{display:none}
+#enter{--edge:11px;position:relative;isolation:isolate;margin-top:clamp(13px,2.9vh,22px);width:100%;height:clamp(48px,7.7vh,69px);font-weight:800;font-size:clamp(21px,2.1vw,30px);color:#432403;display:flex;align-items:center;justify-content:center;gap:19px;clip-path:polygon(0 var(--edge),var(--edge) 0,calc(100% - var(--edge)) 0,100% var(--edge),100% calc(100% - var(--edge)),calc(100% - var(--edge)) 100%,var(--edge) 100%,0 calc(100% - var(--edge)));background:linear-gradient(#fff8c8,#956429 70%,#e8ca8e);text-shadow:0 1px #fff6ce}
+#enter:before,#enter:after{content:"";position:absolute;inset:3px;clip-path:inherit;z-index:-1;background:linear-gradient(178deg,#fff3bf,#efc571 66%,#db9e42)}
+#enter:after{background:linear-gradient(105deg,transparent 28%,#fff9d685,transparent 70%);transform:translateX(-110%);animation:shine 6s infinite}
+#enter span{letter-spacing:.17em;margin-right:-.17em}
+#enter i{transform:rotate(45deg);width:8px;height:8px;border:1px solid #8c5c20;background:#bf8529;box-shadow:inset 0 0 0 1px #ffe7a5}
+#enter:not(:disabled):active{filter:brightness(1.13);transform:scale(.97)}
+#enter:disabled{opacity:.8;cursor:wait}
+#feedback{min-height:1.45em;font-size:clamp(12px,1.1vw,15px);line-height:1.45;margin:13px 0 0;color:#bfd4e1}
+#feedback.fail{color:#ffc39f}
+@keyframes tide{to{transform:translateX(10%) scale(1.25)}}
+@keyframes shine{0%,52%{transform:translateX(-110%)}82%,100%{transform:translateX(110%)}}
+@keyframes star{0%{opacity:0}18%,65%{opacity:.9}100%{transform:translate(68px,-135px);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-aspect-ratio:13/10){
+ #gate{padding:0 8% max(6vh,env(safe-area-inset-bottom));justify-content:center;align-items:flex-end}
+ .vista{background:top center/100% auto no-repeat url('sea-66876776b75b.webp'),#061a2f}
+ .vista:after{background:linear-gradient(0deg,#04162c66 30%,#061b31a8 43%,transparent 55%)}
+ .entry{width:min(100%,415px);margin:0;padding-top:24vh}
+ header{margin-bottom:3.1vh}
+ .sigil{width:78px}
+ h1{font-size:69px}
+ .season{font-size:18px;margin-top:6px}
+ #enter{margin-top:17px}
+}
+@media(min-aspect-ratio:7/10) and (max-aspect-ratio:13/10){
+ .vista{background-size:100% auto;background-position:center 17%}
+ .vista:after{background:linear-gradient(0deg,#05182dfc 10%,#06182dc9 37%,transparent 63%)}
+}
+@media(max-height:410px) and (orientation:landscape){
+ header{margin-bottom:16px}
+ .season{margin-top:4px}
+ #feedback{margin-top:9px}
+ .entry{margin-right:0}
+}
+@media(max-height:300px) and (orientation:landscape){
+ header{display:none}
+ #gate{padding-block:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="gate">
+ <div class="vista"><div class="fog"></div></div>
+ <div class="lights" aria-hidden="true"></div>
+ <section class="entry" aria-label="解锁游戏">
+  <header>
+   <svg class="sigil" viewBox="0 0 90 74" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.4" d="M3 45 44 6l42 39M18 33a28 28 0 1 1 54 13"/><path fill="currentColor" d="M74 36c-7-13-17-19-26-16-10 3-14 10-13 19 7-10 18-15 30-9-16-3-28 13-26 24 13 5 28-4 40-19-1 14-14 31-34 31-13 0-24-8-28-20l8 5c-6-12-4-24 5-33-3 10-2 15 1 21 0-19 18-32 34-20 5 4 8 9 9 17Z"/><path fill="currentColor" d="M40 11 44 1l4 10-4 8zM49 41c11-2 16-12 21-6-5 8-15 12-21 6Z"/></svg>
+   <h1>潮境</h1>
+   <div class="season">雾海争锋</div>
+  </header>
+  <form autocomplete="off" id="access" novalidate>
+   <div class="slot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 1 1 10 0v3M5 10h14v11H5zM12 14v3"/></svg>
+    <input id="key" type="password" placeholder="输入游戏密码" aria-label="游戏密码" maxlength="70" enterkeyhint="go" autocomplete="off" spellcheck="false" autocapitalize="characters" autocorrect="off">
+    <button type="button" id="eye" aria-label="显示密码"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 4l16 16"/></svg></button>
+   </div>
+   <button type="submit" id="enter"><i></i><span>进入游戏</span><i></i></button>
+   <p id="feedback" role="status" aria-live="polite">密码仅在此设备上验证</p>
+  </form>
+  <noscript>请在浏览器中启用 JavaScript 后打开游戏</noscript>
+ </section>
+</main>
+<script>(function(){
+'use strict'
+const cipher={"salt":"0yMOip6O7B5KUGHk2LGmjQ==","count":600000,"box":"6c1OwxGKwYc9pLdOMb/XO1FLg9RbIAvSG5ZAD5O1KMnG/VuwhGTHx55JXFpPCAAERTbx24Yw5E3ccrQTt7D4vLRFBMq/SaR7uPFloW3Vh8DaVgLVZoNhQSYF7TJZ4iuRnCU1iXY="}
+const by=id=>document.getElementById(id)
+const form=by('access'),eye=by('eye'),input=by('key'),enter=by('enter'),status=by('feedback')
+const veil=document.querySelector('.lights')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+if(!reduce)for(let i=0;i<29;i++){
+ const star=document.createElement('i')
+ star.style.cssText='left:'+(i*37%92)+'%;top:'+(17+i*47%91)+'%;animation-delay:-'+(i*1.13%10)+'s;animation-duration:'+(5+i%9)+'s'
+ veil.append(star)
+}
+const asBytes=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0))
+const toB64=arr=>{
+ let s=''
+ for(let j=0;j<arr.length;j+=8192)s+=String.fromCharCode(...arr.subarray(j,j+8192))
+ return btoa(s)
+}
+const utf8=str=>new TextEncoder().encode(str)
+const string=buf=>new TextDecoder().decode(buf)
+const clean=str=>str.normalize('NFKC').toUpperCase().replace(/[-\s‐‑–—]/g,'')
+let working=false,open=false
+const shell='serviceWorker'in navigator?navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>null):Promise.resolve(null)
+function packetStore(){
+ return new Promise(resolve=>{
+  let ended=false
+  const stop=()=>{ended=true;resolve(null)}
+  const timer=setTimeout(stop,3000)
+  try{
+   const request=indexedDB.open('tidebound-packets-v1',1)
+   request.onupgradeneeded=()=>request.result.createObjectStore('files')
+   request.onblocked=request.onerror=stop
+   request.onsuccess=()=>{
+    clearTimeout(timer)
+    const db=request.result
+    if(ended){db.close();return}
+    db.onversionchange=()=>db.close()
+    addEventListener('pagehide',()=>db.close(),{once:true})
+    const use=(mode,fn)=>new Promise((done,fail)=>{
+     const tx=db.transaction('files',mode)
+     const result=fn(tx.objectStore('files'))
+     tx.oncomplete=()=>done(result.result)
+     tx.onabort=tx.onerror=()=>fail(Error('Storage unavailable'))
+    })
+    resolve({
+     get:id=>use('readonly',files=>files.get(id)),
+     has:id=>use('readonly',files=>files.count(id)),
+     set:(id,buf)=>use('readwrite',files=>files.put(buf,id)),
+     remove:id=>use('readwrite',files=>files.delete(id))
+    })
+   }
+  }catch{stop()}
+ })
+}
+let vault
+function tell(msg,warn=false){
+ status.textContent=msg
+ status.classList.toggle('fail',warn)
+}
+function display(show){
+ input.type=show?'text':'password'
+ eye.setAttribute('aria-pressed',String(show))
+ eye.setAttribute('aria-label',show?'隐藏密码':'显示密码')
+}
+eye.onclick=()=>display(input.type==='password')
+input.oninput=()=>{if(!working&&status.classList.contains('fail'))tell('密码仅在此设备上验证')}
+addEventListener('pagehide',()=>{input.value='';display(false)})
+addEventListener('pageshow',e=>{if(e.persisted&&open)location.reload()})
+const derive=(source,salt,count,usage)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,hash:'SHA-256',iterations:count},source,{name:'AES-GCM',length:256},false,usage)
+const gcm=(iv,label)=>({name:'AES-GCM',iv,additionalData:utf8('Tidebound:1:'+label),tagLength:128})
+async function read(key,data,label){
+ const raw=new Uint8Array(data)
+ return crypto.subtle.decrypt(gcm(raw.slice(0,12),label),key,raw.subarray(12))
+}
+async function authenticated(source){
+ const passkey=await derive(source,asBytes(cipher.salt),cipher.count,['decrypt'])
+ const raw=new Uint8Array(await read(passkey,asBytes(cipher.box),'access'))
+ const key=await crypto.subtle.importKey('raw',raw.subarray(0,32),'AES-GCM',false,['decrypt'])
+ const manifest=JSON.parse(string(raw.subarray(32)))
+ raw.fill(0)
+ return {key,manifest}
+}
+async function openStore(source){
+ const ns='tidebound:local:',data=new Map(),names=['tidebound-battle-v1','tidebound-personal-v1']
+ let usable=true,storage=null,salt,key,pending=Promise.resolve()
+ try{
+  storage=localStorage
+  const id=ns+'salt'
+  salt=storage.getItem(id)
+  if(!salt){
+   salt=toB64(crypto.getRandomValues(new Uint8Array(16)))
+   storage.setItem(id,salt)
+  }
+ }catch{usable=false}
+ if(usable){
+  key=await derive(source,asBytes(salt),180000,['encrypt','decrypt'])
+  await Promise.all(names.map(async n=>{
+   try{
+    const old=storage.getItem(ns+n)
+    if(old)data.set(n,string(await read(key,asBytes(old),'save:'+n)))
+   }catch{usable=false}
+  }))
+ }
+ async function protectedValue(name,value){
+  if(value===null)return null
+  const iv=crypto.getRandomValues(new Uint8Array(12))
+  const raw=await crypto.subtle.encrypt(gcm(iv,'save:'+name),key,utf8(value))
+  const bytes=new Uint8Array(raw.byteLength+12)
+  bytes.set(iv);bytes.set(new Uint8Array(raw),12)
+  return toB64(bytes)
+ }
+ const apply=(name,raw)=>raw===null?storage.removeItem(ns+name):storage.setItem(ns+name,raw)
+ const remember=(name,value)=>value===null?data.delete(name):data.set(name,value)
+ async function replace(entries){
+  await pending
+  if(!usable)throw Error('storage')
+  const prepared=await Promise.all(entries.map(([n,v])=>protectedValue(n,v)))
+  const previous=entries.map(([n])=>storage.getItem(ns+n))
+  let applied=0
+  try{
+   for(const [n] of entries){
+    apply(n,prepared[applied])
+    applied++
+   }
+  }catch(err){
+   for(let j=applied-1;j>=0;j--)apply(entries[j][0],previous[j])
+   throw err
+  }
+  for(const [n,v] of entries)remember(n,v)
+ }
+ function put(name,value){
+  if(!usable)throw Error('storage')
+  remember(name,value)
+  pending=pending.then(async()=>apply(name,await protectedValue(name,value))).catch(()=>{usable=false})
+ }
+ return {
+  getItem:n=>data.get(n)??null,setItem:put,removeItem:n=>put(n,null),
+  replace,flush:async()=>{await pending;return usable},get ok(){return usable}
+ }
+}
+let flying=0
+const jobs=[]
+function drain(){
+ while(flying<5&&jobs.length){
+  const job=jobs.shift()
+  flying++
+  job().finally(()=>{flying--;drain()})
+ }
+}
+const queue=(fn,low)=>new Promise((resolve,reject)=>{
+ const task=()=>fn().then(resolve,reject)
+ if(low)jobs.push(task)
+ else jobs.unshift(task)
+ drain()
+})
+async function packet(key,desc,label){
+ const [id,expected]=desc
+ if(!/^[a-f0-9]{32}$/.test(id))throw Error('Invalid asset')
+ const url=new URL(id+'.bin',location.href).href
+ const cache=await (vault||(vault=packetStore()))
+ let hit=null
+ if(cache)try{hit=await cache.get(id)}catch{}
+ const decode=async buf=>{
+  if(buf.byteLength!==expected)throw Error('Package incomplete')
+  const plain=await read(key,buf,label)
+  if(cache&&buf!==hit)try{await cache.set(id,buf)}catch{}
+  return plain
+ }
+ if(hit)try{return await decode(hit)}catch{try{await cache.remove(id)}catch{}}
+ for(let n=0;n<3;n++){
+  const abort=new AbortController()
+  const timeout=setTimeout(()=>abort.abort(),n===0?12500:25000)
+  try{
+   const res=await fetch(url,{signal:abort.signal,cache:n?'reload':'default',credentials:'omit',redirect:'error'})
+   if(!res.ok)throw Error('Package unavailable')
+   return await decode(await res.arrayBuffer())
+  }catch{
+   if(n===2||navigator.onLine===false)throw Error('Network')
+  }finally{clearTimeout(timeout)}
+ }
+}
+function makeLibrary(key,index,store){
+ const loading=new Map(),urls=new Map()
+ const chunks=(name,low)=>Promise.all(index[name].map((desc,i)=>queue(()=>packet(key,desc,name+'@'+i),low)))
+ function load(name){
+  if(urls.has(name))return Promise.resolve(urls.get(name))
+  if(loading.has(name))return loading.get(name)
+  const job=chunks(name,false).then(parts=>{
+   const url=URL.createObjectURL(new Blob(parts,{type:name.endsWith('.mp3')?'audio/mpeg':'image/webp'}))
+   urls.set(name,url)
+   return url
+  }).finally(()=>loading.delete(name))
+  loading.set(name,job)
+  return job
+ }
+ async function offline(update){
+  const cache=await vault
+  if(!cache||!await shell)throw Error('Offline storage unavailable')
+  const list=Object.entries(index).flatMap(([n,parts])=>parts.map((v,i)=>[v,n+'@'+i]))
+  let next=0,done=0
+  let failed=false
+  const take=async()=>{
+   while(next<list.length){
+    if(failed)return
+    const [chunk,id]=list[next++]
+    try{
+     await queue(()=>packet(key,chunk,id),true)
+     if(!await cache.has(chunk[0]))throw Error('Storage quota')
+    }catch(err){failed=true;throw err}
+    if(failed)return
+    update(Math.floor(++done*100/list.length))
+   }
+  }
+  await Promise.all([take(),take()])
+  const registered=await Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(()=>resolve(null),4500))])
+  if(!registered||!await cache.has(accessIndex[0]))throw Error('Offline unavailable')
+  const shellNames=(await caches.keys()).filter(x=>x.startsWith('tidebound-sky-'))
+  let saved=false
+  for(const name of shellNames){
+   const book=await caches.open(name),home=await book.match('./')
+   if(home&&(await home.text()).includes(cipher.box))saved=true
+  }
+  if(!saved)throw Error('Different version')
+ }
+ return {store,load,offline,lock:async()=>{await store.flush();location.reload()},
+  html:async()=>new Blob(await chunks('scene',false)).text()}
+}
+let accessIndex
+async function boot(source,unlocked){
+ const {key,manifest}=unlocked
+ accessIndex=manifest
+ const [rawIndex,store]=await Promise.all([packet(key,manifest,'manifest'),openStore(source)])
+ const lib=makeLibrary(key,JSON.parse(string(rawIndex)),store)
+ const html=await lib.html()
+ const cut=(a,b)=>html.slice(html.indexOf(a)+a.length,html.lastIndexOf(b))
+ const template=document.createElement('template')
+ template.innerHTML=cut('<body>','<script>')
+ const script=document.createElement('script')
+ script.textContent=cut('<script>','<\/script>')
+ const css=cut('<style>','</style>')
+ if(!template.content.querySelector('#stage')||!script.textContent)throw Error('Edition')
+ window.tideVault=lib
+ open=true
+ by('gateStyle').textContent=css
+ document.querySelector('meta[name=viewport]').setAttribute('content','width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover')
+ document.body.replaceChildren(template.content,script)
+}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ if(working||open)return
+ if(!window.isSecureContext||!window.crypto?.subtle){tell('请使用系统浏览器打开 HTTPS 链接',true);return}
+ working=true
+ input.blur()
+ input.readOnly=enter.disabled=eye.disabled=true
+ display(false)
+ tell('正在验证密码…')
+ let accepted=false
+ try{
+  const bytes=utf8(clean(input.value))
+  if(bytes.length!==20)throw Error('Wrong code')
+  const source=await crypto.subtle.importKey('raw',bytes,'PBKDF2',false,['deriveKey'])
+  bytes.fill(0)
+  const info=await authenticated(source)
+  accepted=true
+  input.value=''
+  tell('正在打开英雄大厅…')
+  await boot(source,info)
+ }catch{
+  tell(accepted?'连接中断，请检查网络后重新解锁':'密码不正确，请核对后重试',true)
+ }finally{
+  if(!open){working=false;input.readOnly=enter.disabled=eye.disabled=false}
+ }
+}
+})()</script>
+</body>
+</html>
