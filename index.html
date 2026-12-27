@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-10sdIYAWQJyJGgEOJyotdep9bO0HD3CBF3G1Mr7TxTY=' 'sha256-PIlLPWRqeCcWZmTDPrFGyIwD37rFzAdjTS5DR5Mm3zM='; worker-src 'self'; base-uri 'none'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; font-src 'self'; connect-src 'self' blob:; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mo5TXj4ok/N1nfpEEY+Qd1mNOE56QLW942xtC434HMo=' 'sha256-fwr5uzwaEsfwrR1GZpjfBnUWUbIXGlOBbrCNvPf/yB0='; worker-src 'self'; base-uri 'none'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; font-src 'self'; connect-src 'self' blob:; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -148,7 +148,7 @@ button:focus-visible{outline:2px solid #c7fcff;outline-offset:3px}
 </main>
 <script>(function(){
 'use strict'
-const cipher={"salt":"0yMOip6O7B5KUGHk2LGmjQ==","count":600000,"box":"6c1OwxGKwYc9pLdOMb/XO1FLg9RbIAvSG5ZAD5O1KMnG/VuwhGTHx55JXFpPCAAERTbx24Yw5E3ccrQTt7D4vLRFBMq/SaR7uPFloW3Vh8DaVgLVZoNhQSYF7TJZ4iuRnCU1iXY="}
+const cipher={"salt":"0yMOip6O7B5KUGHk2LGmjQ==","count":600000,"box":"cMWcsa4dISuaWUVqit3zCH+kL0KNfGJEEYM1aVL5Vt9I3p+tMNSK6VCi0O0omCQTWWsytYRIK08XfNwsilYlRa6OGhXuTAcNKckj38UZ6zgazCGltl0DEXAHvJorV5neHAROp9g="}
 const by=id=>document.getElementById(id)
 const form=by('access'),eye=by('eye'),input=by('key'),enter=by('enter'),status=by('feedback')
 const rememberBox=by('remember'),forgetButton=by('forget'),again=by('again')
@@ -284,7 +284,13 @@ eye.onclick=()=>display(input.type==='password')
 const explain=()=>tell(rememberBox.checked?'仅在自己的手机上勾选':'密码仅在此设备上验证')
 rememberBox.onchange=explain
 input.oninput=()=>{if(!working&&status.classList.contains('fail'))explain()}
-addEventListener('pagehide',()=>{input.value='';display(false)})
+const activeDownloads=new Set()
+let departing=false
+addEventListener('pagehide',()=>{
+ departing=true;attempt++
+ input.value='';display(false)
+ for(const state of activeDownloads)state.abort()
+})
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 addEventListener('storage',e=>{
  if((!e.key||e.key===deviceMarker)&&deviceId&&marker()!==deviceId){
@@ -382,6 +388,7 @@ const queue=(fn,low)=>new Promise((resolve,reject)=>{
  drain()
 })
 async function packet(key,desc,label){
+ if(departing)throw Error('Leaving')
  const [id,expected]=desc
  if(!/^[a-f0-9]{32}$/.test(id))throw Error('Invalid asset')
  const url=new URL(id+'.bin',location.href).href
@@ -396,15 +403,17 @@ async function packet(key,desc,label){
  }
  if(hit)try{return await decode(hit)}catch{try{await cache.remove(id)}catch{}}
  for(let n=0;n<3;n++){
+  if(departing)throw Error('Leaving')
   const abort=new AbortController()
+  activeDownloads.add(abort)
   const timeout=setTimeout(()=>abort.abort(),n===0?12500:25000)
   try{
    const res=await fetch(url,{signal:abort.signal,cache:n?'reload':'default',credentials:'omit',redirect:'error'})
    if(!res.ok)throw Error('Package unavailable')
    return await decode(await res.arrayBuffer())
   }catch{
-   if(n===2||navigator.onLine===false)throw Error('Network')
-  }finally{clearTimeout(timeout)}
+   if(departing||n===2||navigator.onLine===false)throw Error('Network')
+  }finally{clearTimeout(timeout);activeDownloads.delete(abort)}
  }
 }
 function makeLibrary(key,index,store){

@@ -1,5 +1,5 @@
 'use strict'
-const build={"version":"ba24f7f572e5d810","cover":"sky-d2c4660eaed7.webp","tall":"sea-66876776b75b.webp","shell":"ba24f7f572e5d8104e17280df2ec154cf912ab77ece55d46624e230ff1f8bd1d"}
+const build={"version":"c4d9285d512116a3","cover":"sky-d2c4660eaed7.webp","tall":"sea-66876776b75b.webp","shell":"c4d9285d512116a3c7b5c8c87a5830920f4d907dfe508674f76a722b7ea8a0a7"}
 const base=self.registration.scope,book='tidebound-sky-'+build.version
 const resources=['',build.cover,build.tall,'crest.png','crest-192.png','crest-512.png','arena.webmanifest'].map(name=>new URL(name,base).href)
 const fingerprint=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('')
